@@ -67,7 +67,7 @@ const printReport = () => {
                 </div>
                 <div class="flex gap-4 no-print">
                     <button @click="printReport" class="px-6 py-2.5 bg-slate-900 text-white text-[9px] font-black uppercase tracking-widest rounded-xl hover:bg-slate-800 transition-all shadow-lg">Imprimir Ticket</button>
-                    <Link :href="route('shifts.history')" class="px-6 py-2.5 bg-white border border-slate-200 text-slate-400 text-[9px] font-black uppercase tracking-widest rounded-xl hover:text-slate-900 transition-all">Volver</Link>
+                    <Link :href="$page.props.auth.user?.role === 'admin' ? route('shifts.history') : route('dashboard')" class="px-6 py-2.5 bg-white border border-slate-200 text-slate-400 text-[9px] font-black uppercase tracking-widest rounded-xl hover:text-slate-900 transition-all">Volver</Link>
                 </div>
             </div>
         </template>

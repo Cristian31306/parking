@@ -31,16 +31,24 @@ class CashShift extends Model
 
     public function getTotalCollectedAttribute()
     {
-        return $this->payments()->sum('amount');
+        return $this->payments()
+            ->whereHas('ticket', fn($q) => $q->where('status', '!=', 'cancelled'))
+            ->sum('amount');
     }
 
     public function getTotalCashAttribute()
     {
-        return $this->payments()->where('payment_method', 'efectivo')->sum('amount');
+        return $this->payments()
+            ->where('payment_method', 'efectivo')
+            ->whereHas('ticket', fn($q) => $q->where('status', '!=', 'cancelled'))
+            ->sum('amount');
     }
 
     public function getTotalTransferAttribute()
     {
-        return $this->payments()->where('payment_method', 'trasnferencia')->sum('amount');
+        return $this->payments()
+            ->where('payment_method', 'trasnferencia')
+            ->whereHas('ticket', fn($q) => $q->where('status', '!=', 'cancelled'))
+            ->sum('amount');
     }
 }

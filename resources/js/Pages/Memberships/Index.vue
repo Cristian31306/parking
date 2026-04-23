@@ -17,6 +17,7 @@ const form = useForm({
     start_date: today,
     end_date: '',
     amount_paid: 0,
+    payment_method: 'efectivo',
     notes: '',
 });
 
@@ -233,6 +234,19 @@ const isActive = (endDate) => {
                                     />
                                 </div>
                                 <p class="mt-1 text-[8px] text-indigo-400 font-bold uppercase tracking-widest">Monto automático según tarifa de mensualidad.</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="text-[9px] font-black text-slate-400 uppercase tracking-widest block mb-1.5">Método de Pago</label>
+                                    <select
+                                        v-model="form.payment_method"
+                                        class="w-full bg-slate-50 border-0 rounded-xl px-4 py-3 text-sm font-black text-slate-900 focus:ring-2 focus:ring-indigo-500/20"
+                                    >
+                                        <option value="efectivo">EFECTIVO</option>
+                                        <option value="trasnferencia">TRANSFERENCIA</option>
+                                    </select>
+                                </div>
                             </div>
 
                             <div>

@@ -38,6 +38,7 @@ class MembershipController extends Controller
             'start_date'   => 'required|date',
             'end_date'     => 'required|date|after_or_equal:start_date',
             'amount_paid'  => 'required|numeric|min:0',
+            'payment_method' => 'required|string|in:efectivo,trasnferencia',
             'notes'        => 'nullable|string|max:255',
         ]);
 
@@ -98,7 +99,7 @@ class MembershipController extends Controller
                     'ticket_id'      => $ticket->id,
                     'cash_shift_id'  => $activeShift->id,
                     'amount'         => $request->amount_paid,
-                    'payment_method' => 'efectivo',
+                    'payment_method' => $request->payment_method,
                 ]);
             }
 
